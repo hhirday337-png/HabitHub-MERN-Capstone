@@ -1,0 +1,21 @@
+import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import authRoutes from './routes/authRoutes.js';
+import habitRoutes from './routes/habitRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
+
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_URL?.split(',') || 'http://localhost:5173' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(cookieParser());
+app.get('/api/health', (req, res) => res.json({ status: 'ok', app: 'HabitHub API' }));
+app.use('/api/auth', authRoutes);
+app.use('/api/habits', habitRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/admin', adminRoutes);
+app.use(notFound);
+app.use(errorHandler);
+export default app;

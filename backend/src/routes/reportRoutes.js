@@ -1,0 +1,6 @@
+import { Router } from 'express';
+import { protect } from '../middleware/auth.js';
+import { summary } from '../controllers/reportController.js';
+const router = Router();
+router.get('/summary', protect, summary);
+export default router;

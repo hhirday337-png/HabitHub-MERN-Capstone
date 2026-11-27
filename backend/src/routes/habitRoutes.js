@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { protect } from '../middleware/auth.js';
+import { listHabits, createHabit, getHabit, updateHabit, deleteHabit, checkIn, habitCheckIns } from '../controllers/habitController.js';
+const router = Router();
+router.use(protect);
+router.route('/').get(listHabits).post(createHabit);
+router.route('/:id').get(getHabit).put(updateHabit).delete(deleteHabit);
+router.post('/:id/checkins', checkIn);
+router.get('/:id/checkins', habitCheckIns);
+export default router;

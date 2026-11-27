@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "HabitHub API",
+    "description": "API tests for HabitHub MERN capstone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "habitId", "value": "" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\\n  \\"name\\": \\"Demo User\\",\\n  \\"email\\": \\"demo@example.com\\",\\n  \\"password\\": \\"Password123\\"\\n}" }, "url": "{{baseUrl}}/auth/register" }, "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json();", "if (d.accessToken) pm.collectionVariables.set('accessToken', d.accessToken);", "if (d.refreshToken) pm.collectionVariables.set('refreshToken', d.refreshToken);"] } }] },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\\n  \\"email\\": \\"demo@example.com\\",\\n  \\"password\\": \\"Password123\\"\\n}" }, "url": "{{baseUrl}}/auth/login" }, "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json();", "if (d.accessToken) pm.collectionVariables.set('accessToken', d.accessToken);", "if (d.refreshToken) pm.collectionVariables.set('refreshToken', d.refreshToken);"] } }] },
+    { "name": "Current user", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/auth/me" } },
+    { "name": "Create habit", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\\n  \\"title\\": \\"Read 10 pages\\",\\n  \\"description\\": \\"Read every day\\",\\n  \\"frequency\\": \\"daily\\",\\n  \\"targetPerWeek\\": 7\\n}" }, "url": "{{baseUrl}}/habits" }, "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json();", "if (d.habit?._id) pm.collectionVariables.set('habitId', d.habit._id);"] } }] },
+    { "name": "List habits", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/habits" } },
+    { "name": "Check in today", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\\n  \\"date\\": \\"2026-11-27\\"\\n}" }, "url": "{{baseUrl}}/habits/{{habitId}}/checkins" } },
+    { "name": "Habit check-ins", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/habits/{{habitId}}/checkins" } },
+    { "name": "Weekly report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/reports/summary?period=week" } },
+    { "name": "Monthly report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/reports/summary?period=month" } },
+    { "name": "Refresh access token", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\\n  \\"refreshToken\\": \\"{{refreshToken}}\\"\\n}" }, "url": "{{baseUrl}}/auth/refresh" } },
+    { "name": "Admin overview", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/admin/overview" } }
+  ]
+}
