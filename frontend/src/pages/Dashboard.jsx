@@ -47,7 +47,8 @@ export default function Dashboard() {
 }
 
 function HabitCard({ habit, onComplete, onDelete, today }) {
-  const [done, setDone] = useState(false);\n  const [streak, setStreak] = useState({ currentStreak: 0, longestStreak: 0 });
+  const [done, setDone] = useState(false);
+const [streak, setStreak] = useState({ currentStreak: 0, longestStreak: 0 });
   useEffect(() => {
     request(`/habits/${habit._id}/checkins`).then(d=>{setDone(d.checkIns.some(c=>c.date===today));setStreak({currentStreak:d.currentStreak,longestStreak:d.longestStreak});}).catch(()=>{});
   }, [habit._id, today]);
